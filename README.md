@@ -25,7 +25,7 @@ It is a static web page. There is no server code, no account, and no tracking. P
 - "The word": meaning and word history
 - "What it shows us about Christ"
 - "Talk about it": three questions
-- "A modern witness": one short quoted line, a summary of the teaching around it, and a button that opens the talk at that passage
+- "A modern witness": one short quoted line, a summary of the teaching around it, and a button that opens the talk with the whole passage around the quote highlighted
 - "Sing or listen": a hymn or children's song to sing, which opens in the Gospel Library app, and where one exists a recording by The Tabernacle Choir at Temple Square. Forty-three of the fifty names have music, and many of the songs are Christmas carols.
 
 **Paper cards.** A printable sheet of all fifty names as small cards, name on the front and scripture reference on the back, sized for the drawers of a wooden Advent calendar. The app links to the PDF from its home screen.
@@ -127,7 +127,8 @@ Each entry in `src/data.js` is one name:
 | `t` | the quoted line |
 | `x` | summary of the surrounding teaching |
 | `a`, `k`, `d` | speaker, title, and date of the talk |
-| `u`, `p` | the talk's address, and the paragraph id that opens it at the passage |
+| `u`, `p` | the talk's address, and the id of the paragraph the quote comes from |
+| `g` | the passage around the quote that the link highlights: `p3-p7` for a run of paragraphs, or a comma list of ids where a talk's paragraphs are not numbered in reading order |
 
 The order of the entries is the order of the printed cards. A calendar is stored as a short key, and the names behind its doors are worked out from that key and the list of names. Adding, removing, or renaming a name therefore reshuffles calendars that are already under way, so make those changes between Advents and not during one. Editing the text of a study is safe at any time.
 

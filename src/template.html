@@ -148,7 +148,14 @@ function musicHtml(e){
   });
   return '<section class="sec" id="music"><h2>' + (sing && listen ? "Sing or listen" : sing ? "Sing together" : "Listen together") + '</h2><div class="music">' + blocks.join("<hr>") + '</div></section>';
 }
-function talkUrl(e){ return e.p ? e.u + (e.u.includes('?') ? '&' : '?') + 'id=' + e.p + '#' + e.p : e.u; }
+// The link highlights the whole passage around the quote and opens at its first paragraph.
+// e.g is that passage: "p3-p7" for a run of paragraphs, or a comma list where a talk's paragraphs
+// are not numbered in reading order. Without it the link highlights the quoted paragraph alone (e.p).
+function talkUrl(e){
+  const ids = e.g || e.p;
+  if (!ids) return e.u;
+  return e.u + (e.u.includes('?') ? '&' : '?') + 'id=' + ids + '#' + /^p_?[A-Za-z0-9]+/.exec(ids)[0];
+}
 const SELFHOST = false;
 const KEY = "names-of-christ-opened";
 const ADV_KEY = "names-of-christ-advent";
