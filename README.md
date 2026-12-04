@@ -26,6 +26,7 @@ It is a static web page. There is no server code, no account, and no tracking. P
 - "What it shows us about Christ"
 - "Talk about it": three questions
 - "A modern witness": one short quoted line, a summary of the teaching around it, and a button that opens the talk at that passage
+- "Sing or listen": a hymn or children's song to sing, which opens in the Gospel Library app, and where one exists a recording by The Tabernacle Choir at Temple Square. Forty-three of the fifty names have music, and many of the songs are Christmas carols.
 
 **Paper cards.** A printable sheet of all fifty names as small cards, name on the front and scripture reference on the back, sized for the drawers of a wooden Advent calendar. The app links to the PDF from its home screen.
 
@@ -88,6 +89,7 @@ The calendar and the gold stars are saved in the browser, on the device, in `loc
 ```
 src/template.html        the app: markup, styles, and code, with a placeholder for the data
 src/data.js              the fifty names and their studies
+src/music.js             the hymn, song, or recording that goes with each name
 scripts/build-site.js    src/ -> site/index.html
 scripts/build-cards.js   src/data.js -> cards/cards.html and site/names-of-christ-cards.pdf
 scripts/serve.js         local preview server
@@ -129,6 +131,21 @@ Each entry in `src/data.js` is one name:
 
 The order of the entries is the order of the printed cards. A calendar is stored as a short key, and the names behind its doors are worked out from that key and the list of names. Adding, removing, or renaming a name therefore reshuffles calendars that are already under way, so make those changes between Advents and not during one. Editing the text of a study is safe at any time.
 
+### The music
+
+`src/music.js` lists the music by name. A name can have a song to sing, a recording to listen to, both, or nothing. Seven names have none on purpose, because nothing fit them well.
+
+| Field | Meaning |
+| --- | --- |
+| `t` | title |
+| `b`, `n` | book and number: `H` Hymns (1985), `N` Hymns for Home and Church, `CS` Children's Songbook (a page number) |
+| `u` | the song's page on ChurchofJesusChrist.org |
+| `y` | YouTube video id of a recording on the choir's own channel |
+| `by` | for a recording with no page to sing from, where the piece comes from |
+| `w` | one line on why it goes with this name |
+
+The build stops with a message if a name in `src/music.js` is not one of the fifty.
+
 ### One more build
 
 `node scripts/build-site.js --artifact out.html` writes a single-file copy that runs as a Claude artifact and saves progress to the viewer's Claude account. It is how the project started. The self-hosted build in `site/` does not use it.
@@ -137,6 +154,7 @@ The order of the entries is the order of the printed cards. A calendar is stored
 
 - The fifty names and their references come from ["50 Names for Jesus"](https://www.churchofjesuschrist.org/comeuntochrist/believe/jesus/50-names-for-jesus) on ComeUntoChrist.org.
 - Each "modern witness" quotes one short line from a talk or article by a leader of The Church of Jesus Christ of Latter-day Saints, summarizes the teaching around it in other words, and links to the full text on ChurchofJesusChrist.org. The summaries are not the speakers' words. Read the talks themselves for those.
+- Songs link to the Church's own pages for Hymns, Hymns for Home and Church, and the Children's Songbook. Recordings link to videos on The Tabernacle Choir at Temple Square's own YouTube channel. No lyrics or audio are stored here.
 - Word histories follow standard Hebrew, Greek, Latin, and English dictionaries. Where scholars disagree, the entry says so.
 
 This is a family study aid. It is not an official publication of The Church of Jesus Christ of Latter-day Saints, and nothing here speaks for the Church.
@@ -149,4 +167,4 @@ This is a family study aid. It is not an official publication of The Church of J
 
 ## License
 
-The code is under the GNU General Public License, version 3. See [LICENSE](LICENSE). The quoted lines from talks and the scripture text they point to belong to their publishers and are linked to their sources.
+The code is under the GNU General Public License, version 3. See [LICENSE](LICENSE). The quoted lines from talks, and the scriptures, songs, and recordings this project links to, belong to their publishers and are linked to their sources.

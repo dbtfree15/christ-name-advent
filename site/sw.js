@@ -1,5 +1,5 @@
 // Offline support: keeps a copy of the app so it opens without a connection.
-const CACHE = "names-of-christ-v4";
+const CACHE = "names-of-christ-v5";
 // The page itself is saved as "./" only. Some hosts answer "index.html" with a redirect to "./",
 // and a saved redirect cannot be used to open a page.
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "names-of-christ-cards.pdf"];
