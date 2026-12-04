@@ -129,6 +129,27 @@ async function ctx(browser, when, vp, scheme) {
   await p.goto(BASE + "#names"); await p.waitForSelector("#list");
   ok("all names links to the cards PDF", (await p.locator('.panel a[href="names-of-christ-cards.pdf"]').count()) === 1);
   await c.close();
+  // 8. Music: a hymn to sing, a recording to listen to, both, or neither
+  ({ c, p } = await ctx(browser, "2026-12-04T19:30:00", { width: 390, height: 844 }));
+  await p.goto(BASE + "#savior"); await p.waitForSelector("#mark");
+  ok("hymn with a recording: heading and both links", (await p.locator("#music h2").innerText()) === "Sing or listen" &&
+    (await p.locator('#music a[href="https://www.churchofjesuschrist.org/study/manual/hymns/silent-night?lang=eng"]').count()) === 1 &&
+    (await p.locator('#music a[href^="https://www.youtube.com/watch?v="]').count()) === 1, await p.locator("#music").innerText());
+  await p.goto(BASE + "#king-of-kings"); await p.waitForSelector("#mark");
+  ok("two pieces for one name", (await p.locator("#music .eyebrow").allInnerTexts()).join("|").toLowerCase() === "sing together|or listen" && (await p.locator("#music hr").count()) === 1, (await p.locator("#music .eyebrow").allInnerTexts()).join("|"));
+  await p.goto(BASE + "#wonderful"); await p.waitForSelector("#mark");
+  ok("recording only", (await p.locator("#music h2").innerText()) === "Listen together" && (await p.locator('#music a[href*="churchofjesuschrist.org"]').count()) === 0 && (await p.locator('#music a[href*="youtube.com"]').count()) === 1);
+  await p.goto(BASE + "#bread-of-life"); await p.waitForSelector("#mark");
+  ok("hymn only", (await p.locator("#music h2").innerText()) === "Sing together" && (await p.locator("#music a").count()) === 1);
+  await p.goto(BASE + "#the-word"); await p.waitForSelector("#mark");
+  ok("a name with no music has no music section", (await p.locator("#music").count()) === 0);
+  const m = await p.evaluate(() => ({ withMusic: D.filter(e => e.m.length).length, badSing: D.flatMap(e => e.m).filter(x => x.u && !/^study\/(manual\/(hymns|childrens-songbook)|music\/hymns-for-home-and-church)\/[a-z0-9-]+$/.test(x.u)).length, badListen: D.flatMap(e => e.m).filter(x => x.y && !/^[\w-]{11}$/.test(x.y)).length }));
+  ok("43 names have music and every link is well formed", m.withMusic === 43 && m.badSing === 0 && m.badListen === 0, JSON.stringify(m));
+  await p.goto(BASE); await p.click('[data-start="4"]'); await p.waitForSelector("#doors");
+  const hasMusic = await p.evaluate(() => entryFor(adv, 4).m.length > 0);
+  await p.click("#tonight"); await p.waitForSelector("#dayview", { state: "attached" });
+  ok("the calendar's study shows the same music", (await p.locator("#music").count()) === (hasMusic ? 1 : 0));
+  await c.close();
   await browser.close(); server.close();
   console.log(results.join("\n"));
   const failed = results.filter(r => r.startsWith("FAIL")).length;

@@ -1,4 +1,4 @@
-// Builds the web app: src/template.html + src/data.js -> site/index.html
+// Builds the web app: src/template.html + src/data.js + src/music.js -> site/index.html
 //
 //   node scripts/build-site.js             the self-hosted app in site/
 //   node scripts/build-site.js --artifact out.html
@@ -7,7 +7,16 @@
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const template = fs.readFileSync(path.join(root, "src/template.html"), "utf8");
-const data = fs.readFileSync(path.join(root, "src/data.js"), "utf8").trim();
+const dataSrc = fs.readFileSync(path.join(root, "src/data.js"), "utf8").trim();
+const musicSrc = fs.readFileSync(path.join(root, "src/music.js"), "utf8").trim();
+// Catch a typo in a name before it ships: every key in music.js must be one of the fifty names.
+const names = new Set(new Function(dataSrc + "; return D;")().map(e => e.n));
+const music = new Function(musicSrc + "; return MUSIC;")();
+for (const [name, items] of Object.entries(music)) {
+  if (!names.has(name)) throw new Error("src/music.js has music for \"" + name + "\", which is not a name in src/data.js");
+  for (const x of items) if (!x.t || !x.w || !(x.u || x.y) || (x.u && !(x.b && x.n))) throw new Error("src/music.js: incomplete item under \"" + name + "\"");
+}
+const data = dataSrc + "\n" + musicSrc;
 for (const marker of ["/*DATA*/", "<!--PWA-->", "const SELFHOST = false;"]) {
   if (!template.includes(marker)) throw new Error("src/template.html is missing its " + marker + " marker");
 }

@@ -57,7 +57,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
 .back{align-self:flex-start;text-decoration:none;font-weight:600;padding:8px 0}
 .card{background:var(--surface);border:3px double var(--green);border-radius:4px;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .card h1{font-size:38px;line-height:1.08}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--green);background:transparent;color:var(--green);font:600 16px/1.2 var(--body);text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--green);background:transparent;color:var(--green);font:600 16px/1.2 var(--body);text-align:center;text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--green);color:var(--surface)}
 .sec{display:flex;flex-direction:column;gap:8px}
 .sec h2{font-size:25px;color:var(--green)}
@@ -70,6 +70,11 @@ blockquote .q{margin:0;font:italic 600 25px/1.25 var(--display)}
 blockquote .q strong{font-weight:600}
 blockquote .ctx{margin:0}
 blockquote .by{margin:0;font-size:15px;color:var(--muted)}
+.music{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.music p{margin:0}
+.music .ttl{font:600 25px/1.2 var(--display)}
+.music .src{font-size:15px;color:var(--muted)}
+.music hr{border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
 .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .nav .btn{flex:1 1 140px;text-align:center}
 .foot{color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
@@ -119,12 +124,29 @@ const SCRIPT_BASE = "https://www.churchofjesuschrist.org/study/scriptures/";
 const STAR = '<svg class="star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>';
 const DOT = '<svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>';
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-D.forEach(e => { e.id = slug(e.n); });
+D.forEach(e => { e.id = slug(e.n); e.m = MUSIC[e.n] || []; });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function scriptureUrl(e){
   const parts = e.v.split("-");
   const ids = parts.map(p => "p" + p).join("-");
   return SCRIPT_BASE + e.s + "?lang=eng&id=" + ids + "#p" + parts[0];
+}
+const CHURCH = "https://www.churchofjesuschrist.org/";
+const BOOKS = { H: ["Hymns", "no. ", "hymn"], N: ["Hymns for Home and Church", "no. ", "hymn"], CS: ["Children’s Songbook", "page ", "song"] };
+// The closing section of a study: a hymn or song to sing, a recording to listen to, or both.
+function musicHtml(e){
+  if (!e.m.length) return "";
+  const sing = e.m.some(x => x.u), listen = e.m.some(x => x.y);
+  const blocks = e.m.map((x, i) => {
+    const book = x.u ? BOOKS[x.b] : null;
+    return '<p class="eyebrow">' + (x.u ? "Sing together" : i ? "Or listen" : "Listen together") + '</p>' +
+      '<p class="ttl">' + esc(x.t) + '</p>' +
+      '<p class="src">' + (book ? book[0] + ", " + book[1] + x.n : esc(x.by) + " · The Tabernacle Choir at Temple Square") + '</p>' +
+      '<p>' + esc(x.w) + '</p>' +
+      (x.u ? '<a class="btn solid" href="' + CHURCH + esc(x.u) + '?lang=eng" target="_blank" rel="noopener">Open the ' + book[2] + ' in Gospel Library</a>' : '') +
+      (x.y ? '<a class="btn" href="https://www.youtube.com/watch?v=' + esc(x.y) + '" target="_blank" rel="noopener">' + (x.u ? "Hear The Tabernacle Choir sing it" : "Listen on YouTube") + '</a>' : '');
+  });
+  return '<section class="sec" id="music"><h2>' + (sing && listen ? "Sing or listen" : sing ? "Sing together" : "Listen together") + '</h2><div class="music">' + blocks.join("<hr>") + '</div></section>';
 }
 function talkUrl(e){ return e.p ? e.u + (e.u.includes('?') ? '&' : '?') + 'id=' + e.p + '#' + e.p : e.u; }
 const SELFHOST = false;
@@ -404,7 +426,8 @@ function home(){
     '<li>Read the name on the card, then look up the reference on the back and read it aloud.</li>' +
     '<li>Read what the word means and what it shows us about Jesus Christ.</li>' +
     '<li>Talk through one or two of the questions.</li>' +
-    '<li>Finish with the witness of a modern apostle or prophet. Open the talk if you want to read the full passage aloud.</li></ol>' +
+    '<li>Finish with the witness of a modern apostle or prophet. Open the talk if you want to read the full passage aloud.</li>' +
+    '<li>Close with the hymn or the recording, where the name has one.</li></ol>' +
     (CARDS_PDF ? '<p class="fine">No cards yet? ' + cardsLink("Download the printable cards (PDF)") + ' and print them double-sided.</p>' : '') + '</section>' +
     '<div class="search"><label for="find">Find tonight’s name</label>' +
     '<input id="find" type="search" autocomplete="off" placeholder="Type a name or a reference"></div>' +
@@ -432,7 +455,7 @@ function study(e, eyebrow){
     '<p class="q"><strong>“' + esc(e.t) + '”</strong></p>' +
     '<p class="ctx">' + esc(e.x) + '</p>' +
     '<p class="by">' + esc(e.a) + ', “' + esc(e.k) + ',” ' + esc(e.d) + '.</p>' +
-    '<a class="btn" href="' + esc(talkUrl(e)) + '" target="_blank" rel="noopener">' + (e.p ? 'Open the talk at this passage' : 'Open the talk and read the full passage') + '</a></blockquote></section>';
+    '<a class="btn" href="' + esc(talkUrl(e)) + '" target="_blank" rel="noopener">' + (e.p ? 'Open the talk at this passage' : 'Open the talk and read the full passage') + '</a></blockquote></section>' + musicHtml(e);
 }
 function detail(i){
   const e = D[i], prev = D[(i + 49) % 50], next = D[(i + 1) % 50];
