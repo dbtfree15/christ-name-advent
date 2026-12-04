@@ -150,6 +150,22 @@ async function ctx(browser, when, vp, scheme) {
   await p.click("#tonight"); await p.waitForSelector("#dayview", { state: "attached" });
   ok("the calendar's study shows the same music", (await p.locator("#music").count()) === (hasMusic ? 1 : 0));
   await c.close();
+  // 9. Talk links highlight the whole passage around the quote
+  ({ c, p } = await ctx(browser, "2026-12-04T19:30:00", { width: 390, height: 844 }));
+  await p.goto(BASE + "#savior"); await p.waitForSelector("#mark");
+  const talk = () => p.locator("blockquote a.btn").getAttribute("href");
+  ok("a run of paragraphs becomes a range that opens at its start", (await talk()) === "https://www.churchofjesuschrist.org/study/general-conference/2021/04/35oaks?lang=eng&id=p1-p6#p1", await talk());
+  await p.goto(BASE + "#wonderful"); await p.waitForSelector("#mark");
+  ok("out-of-order paragraphs become a list", (await talk()).endsWith("&id=p10,p17,p11,p12,p13,p14#p10"), await talk());
+  await p.goto(BASE + "#the-everlasting-father"); await p.waitForSelector("#mark");
+  ok("lettered paragraph ids work as a range", (await talk()).endsWith("&id=p_hMmFY-p_jY6Wx#p_hMmFY"), await talk());
+  await p.goto(BASE + "#advocate"); await p.waitForSelector("#mark");
+  ok("a talk with no paragraph id keeps its plain link", !(await talk()).includes("id=") && !(await talk()).includes("#"), await talk());
+  const g = await p.evaluate(() => ({ withPassage: D.filter(e => e.g).length, noQuoteId: D.filter(e => e.g && !e.p).length,
+    outside: D.filter(e => e.g && /^p\d+-p\d+$/.test(e.g) && /^p\d+$/.test(e.p)).filter(e => { const [a, b] = e.g.split("-").map(s => Number(s.slice(1))), q = Number(e.p.slice(1)); return q < a || q > b; }).map(e => e.n),
+    listMissing: D.filter(e => e.g && e.g.includes(",") && !e.g.split(",").includes(e.p)).map(e => e.n) }));
+  ok("47 names have a passage and each contains its quoted paragraph", g.withPassage === 47 && g.noQuoteId === 0 && g.outside.length === 0 && g.listMissing.length === 0, JSON.stringify(g));
+  await c.close();
   await browser.close(); server.close();
   console.log(results.join("\n"));
   const failed = results.filter(r => r.startsWith("FAIL")).length;

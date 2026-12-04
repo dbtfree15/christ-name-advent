@@ -1,0 +1,18 @@
+// Settings for hosting this site on Cloudflare Workers.
+// The Worker has no code of its own. It only serves the files in site/.
+{
+  "name": "christ-name-advent",
+  "compatibility_date": "2026-12-04",
+
+  // The built app. `npm run build` writes site/index.html.
+  "assets": { "directory": "./site" },
+
+  // Where the live site answers. Remove or change this block if you host a copy of your own.
+  "routes": [{ "pattern": "advent.alcorn.io", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // Lets Cloudflare build a preview for each pull request (`npx wrangler preview`).
+  // Empty, because a preview needs nothing beyond the settings above.
+  "previews": {}
+}
