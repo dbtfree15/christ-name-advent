@@ -1,6 +1,6 @@
 # Names of Christ Advent
 
-A simple HTML Advent calendar for Christmas to worship Christ through His names.
+A simple HTML Advent calendar for Christmas to worship Christ through His names and understanding them better.
 
 **Try it:** https://christ-name-advent.dbtfree15.workers.dev/
 
