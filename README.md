@@ -2,6 +2,8 @@
 
 A simple HTML Advent calendar for Christmas to worship Christ through His names.
 
+**Try it:** https://christ-name-advent.dbtfree15.workers.dev/
+
 Each day in December a door opens on one of fifty names and titles of Jesus Christ, with a short study to read and talk about together: what the word means, what it shows us about Him, a few questions, and the witness of a modern apostle or prophet. It takes five to ten minutes a night.
 
 It is a static web page. There is no server code, no account, and no tracking. Put the `site/` folder on any web host and it works, including offline once it has been opened.
@@ -60,6 +62,8 @@ Things to know:
 - **Serve it over HTTPS.** The page loads over plain HTTP, but offline support and "Add to Home Screen" need HTTPS.
 - **All paths are relative**, so it works at the root of a domain or in a subfolder.
 - **To update**, replace the files. The app checks the network first, so the new version shows on the next visit.
+
+On Cloudflare Workers: connect this repository and serve the `site/` folder as static assets. There is no build command, because the built app is already in `site/`. The example linked at the top of this page is hosted this way.
 
 On a Synology NAS: put the files in a folder under the `web` share, create a static website service in Web Station that points at that folder, then add a name-based web portal whose hostname is the full domain name (for example `advent.example.com`, not just `advent`). Assign a certificate to that portal in Control Panel > Security > Certificate.
 
