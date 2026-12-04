@@ -1,0 +1,137 @@
+// Browser tests for the web app in site/. Run:  npm test
+// They drive a headless Chromium with the clock pinned to different dates, so the
+// date-based locking can be checked without waiting for December.
+const { chromium } = require("playwright");
+const path = require("path");
+const { serve } = require("../scripts/serve.js");
+const PORT = 8765, BASE = "http://127.0.0.1:" + PORT + "/";
+const results = [];
+const ok = (name, cond, extra) => { results.push((cond ? "PASS " : "FAIL ") + name + (!cond && extra ? "  [" + String(extra).replace(/\s+/g, " ") + "]" : "")); };
+async function ctx(browser, when, vp, scheme) {
+  const c = await browser.newContext({ viewport: vp, colorScheme: scheme || "light", reducedMotion: "reduce", acceptDownloads: true });
+  const p = await c.newPage();
+  p.on("pageerror", e => results.push("FAIL page error: " + e.message));
+  await p.clock.install({ time: new Date(when) });
+  return { c, p };
+}
+(async () => {
+  const server = await serve(path.join(__dirname, "..", "site"), PORT);
+  const browser = await chromium.launch();
+  // 1. December 4 on a phone: welcome, start today, open the door
+  let { c, p } = await ctx(browser, "2026-12-04T19:30:00", { width: 390, height: 844 });
+  await p.goto(BASE); await p.waitForSelector("#starts");
+  ok("welcome shows two start options on Dec 4", (await p.locator("#starts button").count()) === 2, await p.locator("#starts").innerText());
+  await p.click('[data-start="4"]'); await p.waitForSelector("#doors");
+  ok("start today gives 22 doors", (await p.locator("#doors li").count()) === 22);
+  ok("one ready door, rest locked", (await p.locator(".door.ready").count()) === 1 && (await p.locator(".door.locked").count()) === 21);
+  await p.click('[data-locked="12"]', { force: true });
+  ok("locked door explains itself", (await p.locator("#calmsg").innerText()).includes("December 12"));
+  await p.click("#tonight"); await p.waitForSelector("#dayview", { state: "attached" });
+  ok("day view route", p.url().endsWith("#day-4"), p.url());
+  const name4 = await p.locator(".card h1").innerText();
+  await p.click("text=Back to the calendar"); await p.waitForSelector("#doors");
+  ok("door 4 now open with its name", (await p.locator(".door.open .nm").innerText()) === name4, name4);
+  await p.goto(BASE + "#day-20"); await p.waitForSelector("#doors");
+  ok("future day by URL is refused", (await p.locator("#calmsg").innerText()).includes("December 20") && (await p.locator(".door.open").count()) === 1);
+  await p.reload(); await p.waitForSelector("#doors");
+  ok("progress survives reload", (await p.locator(".door.open").count()) === 1);
+  // gold star carried into the full list
+  await p.goto(BASE + "#names"); await p.waitForSelector("#list");
+  ok("gold star in all names", (await p.locator("#list a.done").count()) === 1);
+  ok("all names has back link to calendar", (await p.locator(".back").innerText()).includes("Advent calendar"));
+  // next day: door 5 unlocks
+  await p.goto(BASE + "#advent"); await p.waitForSelector("#doors");
+  await p.clock.setFixedTime(new Date("2026-12-05T00:00:30")); await p.clock.runFor(31000);
+  await p.waitForFunction(() => document.querySelectorAll(".door.ready").length === 1 && document.querySelector(".door.ready").dataset.day === "5");
+  ok("door 5 unlocks after midnight without reload", true);
+  const share = await p.evaluate(() => shareUrl());
+  // reset flow
+  await p.click("#startover"); await p.waitForSelector("#yesreset");
+  await p.click("#noreset"); ok("cancel keeps calendar", (await p.locator("#doors li").count()) === 22);
+  await p.click("#startover"); await p.check("#alsostars"); await p.click("#yesreset"); await p.waitForSelector("#starts");
+  ok("reset clears calendar and stars", await p.evaluate(() => localStorage.getItem("names-of-christ-advent") === null && localStorage.getItem("names-of-christ-opened") === "[]"));
+  // join link on a clean device gives the same names
+  await p.goto(share); await p.waitForSelector("#doors");
+  ok("join link creates the shared calendar", (await p.locator("#doors li").count()) === 22 && (await p.evaluate(() => shareUrl())) === share, share);
+  await p.click('.door[data-day="4"]'); await p.waitForSelector("#dayview", { state: "attached" });
+  ok("shared calendar has the same name on Dec 4", (await p.locator(".card h1").innerText()) === name4);
+  // join with a different existing calendar asks first
+  await p.goto(BASE + "#join-2026-1-abcd23"); await p.waitForSelector("#usejoin");
+  ok("join asks before replacing", true);
+  await p.click("#usejoin"); await p.waitForSelector("#doors");
+  ok("join replaced calendar with 25 doors", (await p.locator("#doors li").count()) === 25);
+  await c.close();
+
+  // 2. Start from December 1 on Dec 4, narrow phone, open a few, light + dark shots
+  for (const scheme of ["light", "dark"]) {
+    ({ c, p } = await ctx(browser, "2026-12-14T19:30:00", { width: 360, height: 780 }, scheme));
+    await p.goto(BASE); await p.click('[data-start="1"]'); await p.waitForSelector("#doors");
+    ok(scheme + ": 25 doors, 14 ready", (await p.locator("#doors li").count()) === 25 && (await p.locator(".door.ready").count()) === 14);
+    for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]) { await p.evaluate(d => openDay(d), d); }
+    await p.evaluate(() => route());
+    await p.waitForSelector(".door.open");
+    // overflow check on open doors
+    const over = await p.evaluate(() => [...document.querySelectorAll(".door.open")].filter(d => d.scrollHeight > d.clientHeight + 1 || d.scrollWidth > d.clientWidth + 1).map(d => d.getAttribute("aria-label")));
+    ok(scheme + ": no door text overflow at 360", over.length === 0, over.join("; "));
+    await c.close();
+  }
+  // worst case names: check every one of the 50 names fits in an open door at 360 and 320
+  for (const w of [320, 360, 390]) {
+    ({ c, p } = await ctx(browser, "2026-12-25T10:00:00", { width: w, height: 800 }));
+    await p.goto(BASE); await p.click('[data-start="1"]'); await p.waitForSelector("#doors");
+    const bad = await p.evaluate(() => {
+      const out = []; const el = document.querySelector("#doors li"); 
+      for (const e of D) {
+        el.innerHTML = '<a class="door open" href="#">' + STAR + '<span class="nm">' + e.n + '</span><span class="num">25</span></a>';
+        const d = el.firstChild, nm = d.querySelector(".nm");
+        if (d.scrollHeight > d.clientHeight + 1 || nm.scrollWidth > d.clientWidth) out.push(e.n);
+      }
+      return out;
+    });
+    ok("all 50 names fit a door at " + w, bad.length === 0, bad.join("; "));
+    await c.close();
+  }
+  // 3. Desktop
+  ({ c, p } = await ctx(browser, "2026-12-14T19:30:00", { width: 1100, height: 900 }));
+  await p.goto(BASE); await p.click('[data-start="1"]');
+  for (const d of [1, 2, 3, 5, 8]) await p.evaluate(d => openDay(d), d);
+  await p.evaluate(() => route());
+  await c.close();
+  // 4. Before December
+  ({ c, p } = await ctx(browser, "2026-11-20T09:00:00", { width: 390, height: 844 }));
+  await p.goto(BASE); ok("November: one setup option", (await p.locator("#starts button").count()) === 1, await p.locator("#starts").innerText());
+  await p.click('[data-start="1"]'); await p.waitForSelector("#doors");
+  ok("November: all locked with countdown", (await p.locator(".door.locked").count()) === 25 && (await p.locator("#cal").innerText()).includes("in 11 days"), await p.locator("#cal").innerText());
+  await c.close();
+  // 5. After Christmas
+  ({ c, p } = await ctx(browser, "2026-12-27T09:00:00", { width: 390, height: 844 }));
+  await p.goto(BASE); ok("Dec 27: one option", (await p.locator("#starts button").count()) === 1);
+  await p.click('[data-start="1"]'); await p.waitForSelector("#doors");
+  ok("Dec 27: all ready", (await p.locator(".door.ready").count()) === 25, await p.locator("#cal").innerText());
+  await c.close();
+  // 6. Next year keeps the old calendar open
+  ({ c, p } = await ctx(browser, "2026-12-10T09:00:00", { width: 390, height: 844 }));
+  await p.goto(BASE); await p.click('[data-start="10"]'); await p.waitForSelector("#doors");
+  await p.clock.setFixedTime(new Date("2027-11-28T09:00:00")); await p.reload(); await p.waitForSelector("#doors");
+  ok("next year: old calendar fully open with note", (await p.locator(".door.ready").count()) === 16 && (await p.locator("#cal").innerText()).includes("Advent 2026"), await p.locator("#cal").innerText());
+  // old-style links still work
+  await p.goto(BASE + "#savior"); await p.waitForSelector("#mark");
+  ok("old name links still work", (await p.locator(".card h1").innerText()) === "Savior");
+  await c.close();
+  // 7. The printable cards can be downloaded from the home screen, the calendar, and the list
+  ({ c, p } = await ctx(browser, "2026-12-04T19:30:00", { width: 390, height: 844 }));
+  await p.goto(BASE); await p.waitForSelector("#starts");
+  let [dl] = await Promise.all([p.waitForEvent("download"), p.click("text=Download the cards (PDF)")]);
+  const file = await dl.path(), head = require("fs").readFileSync(file).subarray(0, 5).toString();
+  ok("home screen downloads the cards PDF", dl.suggestedFilename() === "Names-of-Christ-cards.pdf" && head === "%PDF-", dl.suggestedFilename() + " " + head);
+  await p.click('[data-start="4"]'); await p.waitForSelector("#doors");
+  ok("calendar links to the cards PDF", (await p.locator('.foot a[href="names-of-christ-cards.pdf"]').count()) === 1);
+  await p.goto(BASE + "#names"); await p.waitForSelector("#list");
+  ok("all names links to the cards PDF", (await p.locator('.panel a[href="names-of-christ-cards.pdf"]').count()) === 1);
+  await c.close();
+  await browser.close(); server.close();
+  console.log(results.join("\n"));
+  const failed = results.filter(r => r.startsWith("FAIL")).length;
+  console.log("\n" + (results.length - failed) + " passed, " + failed + " failed");
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.log(results.join("\n")); console.error(e); process.exit(1); });

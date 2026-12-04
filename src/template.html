@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names of Christ Advent Companion</title>
+<!--PWA-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column that matches the printed cards: white stock, evergreen rule, gold star. */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --ink:#1c2420; --muted:#55615a;
+  --green:#1f4d3a; --gold:#8a6d1f; --line:#d5dcd5;
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --door:#1f4d3a; --door-ink:#ecd9a0; --door-locked:#e4e9e3; --door-locked-ink:#75827a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1714; --surface:#17211c; --ink:#eef1ec; --muted:#a9b5ad;
+    --green:#9fd0b4; --gold:#d9b85c; --line:#2b3a33; color-scheme:dark;
+    --door:#2a5c46; --door-ink:#f0dca0; --door-locked:#1a2520; --door-locked-ink:#75847b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1714; --surface:#17211c; --ink:#eef1ec; --muted:#a9b5ad;
+  --green:#9fd0b4; --gold:#d9b85c; --line:#2b3a33; color-scheme:dark;
+    --door:#2a5c46; --door-ink:#f0dca0; --door-locked:#1a2520; --door-locked-ink:#75847b;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:640px;margin:0 auto;padding:24px 18px 56px;display:flex;flex-direction:column;gap:22px}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+.star{width:18px;height:18px;fill:var(--gold);flex:none}
+.mast{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mast h1{font-size:40px;line-height:1.05}
+.mast p{margin:0;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.panel h2{font-size:22px;margin-bottom:6px}
+.search{display:flex;flex-direction:column;gap:6px}
+.search label{font-weight:600;font-size:15px}
+.search input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+.count{color:var(--muted);font-size:14px;margin:0}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.list{grid-template-columns:1fr 1fr}}
+.list a{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.list a:hover{border-color:var(--green)}
+.list .nm{font:600 21px/1.15 var(--display);flex:1;min-width:0}
+.list .rf{color:var(--muted);font-size:13px;text-align:right;flex:none;max-width:42%}
+.list .dot{width:12px;height:12px;flex:none;fill:var(--line)}
+.list a.done .dot{fill:var(--gold)}
+.back{align-self:flex-start;text-decoration:none;font-weight:600;padding:8px 0}
+.card{background:var(--surface);border:3px double var(--green);border-radius:4px;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.card h1{font-size:38px;line-height:1.08}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--green);background:transparent;color:var(--green);font:600 16px/1.2 var(--body);text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--green);color:var(--surface)}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec h2{font-size:25px;color:var(--green)}
+.sec p{margin:0}
+.time{color:var(--muted);font-size:14px;margin:0;text-align:center}
+.qs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+blockquote{margin:0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:8px}
+blockquote .lead{margin:0}
+blockquote .q{margin:0;font:italic 600 25px/1.25 var(--display)}
+blockquote .q strong{font-weight:600}
+blockquote .ctx{margin:0}
+blockquote .by{margin:0;font-size:15px;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.nav .btn{flex:1 1 140px;text-align:center}
+.foot{color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+.foot p{margin:0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--green);text-decoration:underline;cursor:pointer}
+.eyebrow{font:600 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0}
+.stack{display:flex;flex-direction:column;gap:10px}
+.panel p{margin:0}
+.panel .stack{margin-top:12px}
+.panel .fine{margin-top:10px;color:var(--muted);font-size:14px}
+.btn.wide{width:100%;flex-direction:column;gap:2px;padding:10px 18px;border-radius:14px;text-align:center}
+.btn small{font:400 14px/1.25 var(--body);opacity:.9}
+.tonight{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.tonight p{margin:0}
+/* The calendar: one door per day, drawn like the printed cards. */
+.cal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cal li{container-type:inline-size;display:flex}
+.door{width:100%;aspect-ratio:132/155;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqi;padding:5cqi 4cqi;border-radius:4px;font-family:var(--display);text-decoration:none;position:relative;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.door .num{font-size:30px;font-size:46cqi;font-weight:600;line-height:1}
+.door.locked{background:var(--door-locked);border:1px solid var(--line);color:var(--door-locked-ink);cursor:default}
+.door.ready{background:var(--door);border:3px double var(--door-ink);color:var(--door-ink);cursor:pointer}
+.door.today{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gold)}
+.door.open{background:var(--surface);border:3px double var(--green);color:var(--ink)}
+.door.open .num{font:600 11px/1 var(--body);font-size:13cqi;color:var(--muted)}
+.door.open .star{width:14cqi;height:14cqi}
+.door.open .nm{font-size:11px;font-size:16.5cqi;font-weight:600;line-height:1.02;text-align:center;max-width:100%;text-wrap:balance}
+.calmsg{margin:0;min-height:1.55em;text-align:center;color:var(--muted);font-size:15px}
+.confirm{border-color:var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--green);flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{flex:1 1 150px}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .door.today.ready{animation:glow 2.4s ease-in-out infinite}
+  .door.flip{animation:flip .3s ease-in forwards}
+  @keyframes glow{50%{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gold),0 0 18px 6px color-mix(in srgb,var(--gold) 55%,transparent)}}
+  @keyframes flip{to{transform:perspective(400px) rotateY(88deg);opacity:.3}}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/*DATA*/
+const SCRIPT_BASE = "https://www.churchofjesuschrist.org/study/scriptures/";
+const STAR = '<svg class="star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>';
+const DOT = '<svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>';
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+D.forEach(e => { e.id = slug(e.n); });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function scriptureUrl(e){
+  const parts = e.v.split("-");
+  const ids = parts.map(p => "p" + p).join("-");
+  return SCRIPT_BASE + e.s + "?lang=eng&id=" + ids + "#p" + parts[0];
+}
+function talkUrl(e){ return e.p ? e.u + (e.u.includes('?') ? '&' : '?') + 'id=' + e.p + '#' + e.p : e.u; }
+const SELFHOST = false;
+const KEY = "names-of-christ-opened";
+const ADV_KEY = "names-of-christ-advent";
+const CARDS_PDF = SELFHOST ? "names-of-christ-cards.pdf" : "";   // the printable cards sit beside this page in the self-hosted copy
+const VALID = new Set(D.map(e => e.id));
+const BY_ID = new Map(D.map(e => [e.id, e]));
+const SORTED_IDS = D.map(e => e.id).sort();
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const clean = a => Array.isArray(a) ? [...new Set(a.filter(x => typeof x === "string" && VALID.has(x)))] : [];
+// An Advent calendar is small: its year, the December day of its first door, a key that fixes
+// which names sit behind which doors, and the days already opened.
+function cleanAdvent(a){
+  if (!a || typeof a !== "object") return null;
+  const y = Number(a.y), s = Number(a.s), k = String(a.k || "");
+  if (!Number.isInteger(y) || y < 2024 || y > 2100) return null;
+  if (!Number.isInteger(s) || s < 1 || s > 25) return null;
+  if (!/^[a-z0-9]{4,8}$/.test(k)) return null;
+  const o = Array.isArray(a.o) ? [...new Set(a.o.filter(d => Number.isInteger(d) && d >= s && d <= 25))].sort((p, q) => p - q) : [];
+  return { y, s, k, o };
+}
+function readLocal(){ try { return clean(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (err) { return []; } }
+function writeLocal(a){ try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (err) {} }
+function readAdv(){ try { return cleanAdvent(JSON.parse(localStorage.getItem(ADV_KEY) || "null")); } catch (err) { return null; } }
+function writeAdv(a){ try { if (a) localStorage.setItem(ADV_KEY, JSON.stringify(a)); else localStorage.removeItem(ADV_KEY); } catch (err) {} }
+let done = readLocal();      // which names carry a gold star
+let adv = readAdv();         // the Advent calendar on this device, or null
+let cloud = null;            // the viewer's own saved document, once their Claude account store answers
+let syncState = SELFHOST ? "selfhost" : "checking";  // selfhost | checking | account | device
+let dirty = false;           // something changed before the account store answered
+let writing = Promise.resolve();
+function getDone(){ return done; }
+function pushCloud(){
+  if (!cloud) return;
+  const ref = cloud, body = { opened: done.slice(), advent: adv ? { y: adv.y, s: adv.s, k: adv.k, o: adv.o.slice() } : null };
+  writing = writing.then(() => ref.set(body)).catch(() => { cloud = null; syncState = "device"; refresh(); });
+}
+function saved(){ if (cloud) pushCloud(); else if (syncState === "checking") dirty = true; }
+function setDone(a){ done = clean(a); writeLocal(done); saved(); }
+function setAdv(a){ adv = cleanAdvent(a); writeAdv(adv); saved(); }
+function syncText(){
+  return syncState === "account" ? "Your calendar and gold stars are saved to your Claude account, so they stay put and follow you between devices."
+    : syncState === "device" ? "Your calendar and gold stars are saved on this device only and can clear. Open this page while signed in to Claude to keep them."
+    : syncState === "selfhost" ? "Your calendar and gold stars are saved in this browser on this device. Add this page to your home screen to keep them safest."
+    : "";
+}
+function renderSync(){ const el = document.getElementById("sync"); if (el) el.textContent = syncText(); }
+function refresh(){
+  if (document.getElementById("list")) { renderList(); renderSync(); return; }
+  const b = document.getElementById("mark");
+  if (b) { const on = done.includes(b.dataset.id); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Opened. Tap to undo" : "Mark this name as opened"; return; }
+  if (document.getElementById("dayview")) return;
+  route(true);
+}
+async function startSync(){
+  try {
+    for (let n = 0; n < 15 && !(window.claude && typeof window.claude.use === "function"); n++) await new Promise(r => setTimeout(r, 200));
+    if (!(window.claude && typeof window.claude.use === "function")) throw new Error("no runtime");
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    const id = db && user ? await user.id() : null;
+    if (!id) throw new Error("no account store");
+    const ref = db.doc("data/users/" + id + "/progress");
+    const giveUp = setTimeout(() => { if (syncState === "checking") { syncState = "device"; refresh(); } }, 10000);
+    let first = true;
+    ref.onSnapshot(snap => {
+      if (!snap.exists && snap.metadata.fromCache) return;
+      clearTimeout(giveUp);
+      cloud = ref; syncState = "account";
+      if (first) {
+        first = false;
+        if (dirty || (!snap.exists && (done.length || adv))) { dirty = false; pushCloud(); refresh(); return; }
+      }
+      if (snap.exists && !snap.metadata.hasPendingWrites) {
+        const d = snap.data() || {};
+        done = clean(d.opened); writeLocal(done);
+        if (d.advent !== undefined) { adv = cleanAdvent(d.advent); writeAdv(adv); }
+        else if (adv) pushCloud();   // an older save with no calendar yet: keep this device's calendar
+      }
+      refresh();
+    }, () => { clearTimeout(giveUp); cloud = null; syncState = "device"; refresh(); });
+  } catch (err) { syncState = "device"; refresh(); }
+}
+
+/* ---------- Advent calendar logic ---------- */
+// Which December day it is for this calendar: 0 before December of its year, 31 once that year has passed.
+function dayNow(a){
+  const n = new Date();
+  if (n.getFullYear() > a.y) return 31;
+  if (n.getFullYear() < a.y) return 0;
+  return n.getMonth() === 11 ? n.getDate() : 0;
+}
+function seeded(k){
+  let a = parseInt(k, 36) >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+// The key always produces the same shuffle, so a shared link gives everyone the same name on the same day.
+function adventIds(a){
+  const ids = SORTED_IDS.slice(), r = seeded(a.k);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  return ids.slice(0, 26 - a.s);
+}
+function newKey(){
+  const abc = "abcdefghijkmnpqrstuvwxyz23456789", buf = new Uint32Array(6);
+  (window.crypto || {}).getRandomValues ? crypto.getRandomValues(buf) : buf.forEach((_, i) => { buf[i] = Math.floor(Math.random() * 4294967296); });
+  return Array.from(buf, v => abc[v % abc.length]).join("");
+}
+const entryFor = (a, d) => BY_ID.get(adventIds(a)[d - a.s]);
+function startAdvent(s){ setAdv({ y: new Date().getFullYear(), s, k: newKey(), o: [] }); }
+function openDay(d){
+  if (!adv || d < adv.s || d > 25 || d > dayNow(adv)) return false;
+  if (!adv.o.includes(d)) {
+    const e = entryFor(adv, d);
+    setAdv({ y: adv.y, s: adv.s, k: adv.k, o: adv.o.concat(d) });
+    if (!done.includes(e.id)) setDone(done.concat(e.id));
+  }
+  return true;
+}
+function shareUrl(){ return location.href.split("#")[0] + "#join-" + adv.y + "-" + adv.s + "-" + adv.k; }
+
+// Link to the printable cards, for anyone who wants a paper copy.
+const cardsLink = label => CARDS_PDF ? '<a href="' + CARDS_PDF + '" download="Names-of-Christ-cards.pdf">' + label + '</a>' : '';
+let filterText = "";
+let viewDay = null;   // the day the calendar was last drawn for, so it can redraw after midnight
+const app = document.getElementById("app");
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+
+/* ---------- Screens ---------- */
+function welcome(){
+  document.title = "Names of Christ Advent Companion";
+  viewDay = null;
+  const n = new Date(), dec = n.getMonth() === 11, day = n.getDate();
+  let options;
+  if (!dec) {
+    const days = Math.round((new Date(n.getFullYear(), 11, 1) - new Date(n.getFullYear(), n.getMonth(), day)) / 86400000);
+    options = '<button class="btn solid wide" type="button" data-start="1">Set up the calendar<small>25 doors. The first opens on December 1, ' + (days === 1 ? "tomorrow" : "in " + days + " days") + '.</small></button>';
+  } else if (day === 1) {
+    options = '<button class="btn solid wide" type="button" data-start="1">Start today<small>25 doors, December 1 to 25</small></button>';
+  } else if (day <= 25) {
+    options = '<button class="btn solid wide" type="button" data-start="' + day + '">Start today, December ' + day + '<small>' + plural(26 - day, "door") + ', one each day through December 25</small></button>' +
+      '<button class="btn wide" type="button" data-start="1">Start from December 1<small>All 25 doors. The first ' + day + ' are ready to open now.</small></button>';
+  } else {
+    options = '<button class="btn solid wide" type="button" data-start="1">Open the calendar<small>All 25 doors are ready to open.</small></button>';
+  }
+  app.innerHTML =
+    '<header class="mast">' + STAR + '<h1>Names of Christ</h1>' +
+    '<p>An Advent companion on the names and titles of Jesus Christ. Five to ten minutes together each night.</p></header>' +
+    '<section class="panel"><h2>Advent calendar</h2>' +
+    '<p>Twenty-five names, chosen at random from the fifty, one behind each door. A new door opens each day until Christmas.</p>' +
+    '<div class="stack" id="starts">' + options + '</div></section>' +
+    '<section class="panel"><h2>All fifty names</h2>' +
+    '<p>Browse every name in any order. Use this with the printed cards, or to look a name up.</p>' +
+    '<div class="stack"><a class="btn" href="#names">View all names</a></div></section>' +
+    (CARDS_PDF ? '<section class="panel"><h2>Paper cards</h2>' +
+    '<p>Prefer paper? Print all fifty names as small cards, with the name on the front and its scripture reference on the back, to tuck into the drawers of an Advent calendar.</p>' +
+    '<div class="stack"><a class="btn" href="' + CARDS_PDF + '" download="Names-of-Christ-cards.pdf">Download the cards (PDF)</a></div>' +
+    '<p class="fine">Four US Letter pages. Print at 100% scale, double-sided, flipped on the long edge, then cut along the gray lines. Each card is 35 × 41 mm.</p></section>' : '') +
+    '<footer class="foot"><p>This is a family study aid and not an official publication of The Church of Jesus Christ of Latter-day Saints.</p></footer>';
+  document.getElementById("starts").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-start]"); if (!b) return;
+    startAdvent(Number(b.dataset.start)); calendar(); window.scrollTo(0, 0);
+  });
+}
+function calendar(note){
+  const a = adv, ids = adventIds(a), now = dayNow(a), n = new Date();
+  viewDay = now;
+  document.title = "Advent calendar · Names of Christ";
+  const inSeason = now >= 1 && now <= 31 && n.getFullYear() === a.y;
+  const dateLine = inSeason ? WEEKDAYS[n.getDay()] + ", December " + n.getDate() : "Advent " + a.y;
+  const isOpen = d => a.o.includes(d);
+  let tonight;
+  if (now < a.s) {
+    const days = Math.round((new Date(a.y, 11, a.s) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+    tonight = '<p>The first door opens on December ' + a.s + ', ' + (days === 1 ? "tomorrow" : "in " + days + " days") + '.</p>';
+  } else if (now <= 25) {
+    tonight = isOpen(now)
+      ? '<p>Today’s name is <strong>' + esc(entryFor(a, now).n) + '</strong>.</p><a class="btn" href="#day-' + now + '">Read it again</a>'
+      : '<button class="btn solid" type="button" id="tonight" data-day="' + now + '">Open today’s door</button>';
+  } else {
+    tonight = '<p>' + (n.getFullYear() === a.y ? "Merry Christmas. Every door is ready to open." : "This calendar is from Advent " + a.y + ". Every door is ready to open, or start over below for a new one.") + '</p>';
+  }
+  let behind = 0;
+  for (let d = a.s; d <= 25 && d < now; d++) if (!isOpen(d)) behind++;
+  if (behind && now <= 25) tonight += '<p>' + (behind === 1 ? "One earlier door is" : behind + " earlier doors are") + ' still closed. Tap ' + (behind === 1 ? "it" : "any of them") + ' to catch up.</p>';
+  let doors = "";
+  for (let d = a.s; d <= 25; d++) {
+    const e = BY_ID.get(ids[d - a.s]), today = d === now ? " today" : "";
+    if (isOpen(d)) doors += '<li><a class="door open' + today + '" href="#day-' + d + '" aria-label="December ' + d + ', opened: ' + esc(e.n) + '">' + STAR + '<span class="nm">' + esc(e.n) + '</span><span class="num">' + d + '</span></a></li>';
+    else if (d <= now) doors += '<li><button class="door ready' + today + '" type="button" data-day="' + d + '" aria-label="December ' + d + ', ' + (today ? "open today’s door" : "open this door") + '"><span class="num">' + d + '</span></button></li>';
+    else doors += '<li><button class="door locked" type="button" aria-disabled="true" data-locked="' + d + '" aria-label="December ' + d + ', locked"><span class="num">' + d + '</span></button></li>';
+  }
+  const openedList = a.o.map(d => { const e = entryFor(a, d); return '<li><a class="done" href="#day-' + d + '">' + DOT + '<span class="nm">' + esc(e.n) + '</span><span class="rf">December ' + d + '</span></a></li>'; }).join("");
+  app.innerHTML =
+    '<header class="mast">' + STAR + '<p class="eyebrow">' + esc(dateLine) + '</p><h1>Names of Christ</h1>' +
+    '<p>One door opens each day through December 25. Behind each is a name of Jesus Christ to read and talk about together.</p></header>' +
+    '<section class="panel tonight" id="cal">' + tonight + '</section>' +
+    '<ol class="cal" id="doors">' + doors + '</ol>' +
+    '<p class="calmsg" id="calmsg" role="status" aria-live="polite">' + esc(note || (a.o.length + " of " + plural(ids.length, "door") + " opened.")) + '</p>' +
+    (openedList ? '<section class="sec"><h2>Opened so far</h2><ul class="list">' + openedList + '</ul></section>' : '') +
+    '<div class="row"><a class="btn" href="#names">View all names</a>' +
+    (SELFHOST ? '<button class="btn" type="button" id="share">Share calendar</button>' : '') + '</div>' +
+    '<div id="confirm"></div>' +
+    '<footer class="foot"><p id="sync"></p>' +
+    '<p><button class="linkbtn" id="startover" type="button">Start over with a new calendar</button></p>' +
+    (CARDS_PDF ? '<p>Want paper cards too? ' + cardsLink("Download the printable cards (PDF)") + '.</p>' : '') +
+    '<p>This is a family study aid and not an official publication of The Church of Jesus Christ of Latter-day Saints.</p></footer>';
+  renderSync(); fitDoors();
+  const msg = document.getElementById("calmsg");
+  const open = (d, el) => {
+    if (!openDay(d)) return;
+    const go = () => { location.hash = "day-" + d; };
+    if (el && window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches) { el.classList.add("flip"); setTimeout(go, 300); } else go();
+  };
+  document.getElementById("doors").addEventListener("click", ev => {
+    const lock = ev.target.closest("[data-locked]");
+    if (lock) { msg.textContent = "That door opens on December " + lock.dataset.locked + "."; return; }
+    const b = ev.target.closest("[data-day]"); if (b) open(Number(b.dataset.day), b);
+  });
+  const t = document.getElementById("tonight");
+  if (t) t.addEventListener("click", () => open(Number(t.dataset.day), document.querySelector('.door[data-day="' + t.dataset.day + '"]')));
+  const sh = document.getElementById("share");
+  if (sh) sh.addEventListener("click", async () => {
+    const url = shareUrl(), text = "Our Names of Christ Advent calendar. Open this link to get the same name on the same day.";
+    try {
+      if (navigator.share) { await navigator.share({ title: "Names of Christ Advent calendar", text, url }); return; }
+      await navigator.clipboard.writeText(url);
+      msg.textContent = "Link copied. Anyone who opens it gets the same names on the same days.";
+    } catch (err) { if (!err || err.name !== "AbortError") msg.textContent = "Copy this link to share: " + url; }
+  });
+  document.getElementById("startover").addEventListener("click", () => {
+    const box = document.getElementById("confirm");
+    box.innerHTML = '<section class="panel confirm"><h2>Start over?</h2>' +
+      '<p>This closes every door and removes this calendar from this device. You can then set up a new one with 25 new names.</p>' +
+      '<label class="check"><input type="checkbox" id="alsostars"><span>Also clear the gold stars in the list of all fifty names</span></label>' +
+      '<div class="row stack"><button class="btn solid" type="button" id="yesreset">Yes, start over</button>' +
+      '<button class="btn" type="button" id="noreset">Keep this calendar</button></div></section>';
+    box.scrollIntoView({ block: "center" });
+    document.getElementById("noreset").addEventListener("click", () => { box.innerHTML = ""; });
+    document.getElementById("yesreset").addEventListener("click", () => {
+      if (document.getElementById("alsostars").checked) setDone([]);
+      setAdv(null); route();
+    });
+  });
+}
+// Short names get large type and long ones step down until they fit their door.
+function fitDoors(){
+  document.querySelectorAll(".door.open").forEach(d => {
+    const nm = d.querySelector(".nm");
+    for (const s of [27, 24, 21, 19, 17, 15.5, 14]) {
+      nm.style.fontSize = s + "cqi";
+      if (d.scrollHeight <= d.clientHeight + 1 && nm.scrollWidth <= nm.clientWidth + 0.5 && nm.offsetWidth <= d.clientWidth) break;
+    }
+  });
+}
+function listHtml(){
+  const done = getDone();
+  const f = filterText.trim().toLowerCase();
+  const rows = D.filter(e => !f || e.n.toLowerCase().includes(f) || e.r.toLowerCase().includes(f));
+  const items = rows.map(e =>
+    '<li><a href="#' + e.id + '"' + (done.includes(e.id) ? ' class="done"' : '') + '>' + DOT +
+    '<span class="nm">' + esc(e.n) + '</span><span class="rf">' + esc(e.r) + '</span></a></li>').join("");
+  return { items, shown: rows.length, opened: done.length };
+}
+function renderList(){
+  const r = listHtml();
+  document.getElementById("list").innerHTML = r.items || '<li>No name matches that search.</li>';
+  document.getElementById("count").textContent = r.shown + " of 50 names shown. " + r.opened + " opened so far (gold star).";
+}
+function home(){
+  document.title = "All names · Names of Christ";
+  viewDay = null;
+  app.innerHTML =
+    '<a class="back" href="#advent">← ' + (adv ? "Advent calendar" : "Home") + '</a>' +
+    '<header class="mast">' + STAR + '<h1>All fifty names</h1>' +
+    '<p>A companion to the Advent cards. Pull a card, find its name below, and spend five to ten minutes together.</p></header>' +
+    '<section class="panel"><h2>Each night</h2><ol class="steps">' +
+    '<li>Read the name on the card, then look up the reference on the back and read it aloud.</li>' +
+    '<li>Read what the word means and what it shows us about Jesus Christ.</li>' +
+    '<li>Talk through one or two of the questions.</li>' +
+    '<li>Finish with the witness of a modern apostle or prophet. Open the talk if you want to read the full passage aloud.</li></ol>' +
+    (CARDS_PDF ? '<p class="fine">No cards yet? ' + cardsLink("Download the printable cards (PDF)") + ' and print them double-sided.</p>' : '') + '</section>' +
+    '<div class="search"><label for="find">Find tonight’s name</label>' +
+    '<input id="find" type="search" autocomplete="off" placeholder="Type a name or a reference"></div>' +
+    '<p class="count" id="count"></p><p class="count" id="sync"></p><ul class="list" id="list"></ul>' +
+    '<footer class="foot">' +
+    '<p>President Russell M. Nelson invited us to study what each of the Savior’s titles and names means for us personally (<a href="https://www.churchofjesuschrist.org/broadcasts/article/worldwide-devotionals/2017/01/prophets-leadership-and-divine-law" target="_blank" rel="noopener">“Prophets, Leadership, and Divine Law,” January 2017</a>).</p>' +
+    '<p>Names and references come from <a href="https://www.churchofjesuschrist.org/comeuntochrist/believe/jesus/50-names-for-jesus" target="_blank" rel="noopener">“50 Names for Jesus”</a> on ComeUntoChrist.org. Each witness quotes one short line in bold, summarizes the surrounding teaching, and links to the full message on ChurchofJesusChrist.org so you can read the passage itself. Word histories follow standard Hebrew, Greek, Latin, and English dictionaries. Where scholars disagree, the entry says so.</p>' +
+    '<p>This is a family study aid and not an official publication of The Church of Jesus Christ of Latter-day Saints.</p>' +
+    '<p><button class="linkbtn" id="reset" type="button">Clear all gold stars</button></p></footer>';
+  const input = document.getElementById("find");
+  input.value = filterText;
+  input.addEventListener("input", () => { filterText = input.value; renderList(); });
+  document.getElementById("reset").addEventListener("click", () => { setDone([]); renderList(); });
+  renderList(); renderSync();
+}
+// The study itself, shared by the list view and the calendar view.
+function study(e, eyebrow){
+  return '<header class="card">' + STAR + (eyebrow ? '<p class="eyebrow">' + esc(eyebrow) + '</p>' : '') + '<h1 id="top" tabindex="-1">' + esc(e.n) + '</h1>' +
+    '<a class="btn solid" href="' + esc(scriptureUrl(e)) + '" target="_blank" rel="noopener">Read ' + esc(e.r) + '</a></header>' +
+    '<p class="time">About 3 minutes to read, then talk as long as you like.</p>' +
+    '<section class="sec"><h2>The word</h2><p>' + esc(e.w) + '</p></section>' +
+    '<section class="sec"><h2>What it shows us about Christ</h2><p>' + esc(e.c) + '</p></section>' +
+    '<section class="sec"><h2>Talk about it</h2><ol class="qs">' + e.q.map(q => '<li>' + esc(q) + '</li>').join("") + '</ol></section>' +
+    '<section class="sec"><h2>A modern witness</h2><blockquote><p class="lead">' + esc(e.l) + '</p>' +
+    '<p class="q"><strong>“' + esc(e.t) + '”</strong></p>' +
+    '<p class="ctx">' + esc(e.x) + '</p>' +
+    '<p class="by">' + esc(e.a) + ', “' + esc(e.k) + ',” ' + esc(e.d) + '.</p>' +
+    '<a class="btn" href="' + esc(talkUrl(e)) + '" target="_blank" rel="noopener">' + (e.p ? 'Open the talk at this passage' : 'Open the talk and read the full passage') + '</a></blockquote></section>';
+}
+function detail(i){
+  const e = D[i], prev = D[(i + 49) % 50], next = D[(i + 1) % 50];
+  const done = getDone().includes(e.id);
+  viewDay = null;
+  document.title = e.n + " · Names of Christ";
+  app.innerHTML =
+    '<a class="back" href="#names">← All names</a>' + study(e) +
+    '<button class="btn" id="mark" type="button" data-id="' + e.id + '" aria-pressed="' + done + '">' + (done ? "Opened. Tap to undo" : "Mark this name as opened") + '</button>' +
+    '<nav class="nav" aria-label="Other names"><a class="btn" href="#' + prev.id + '">← ' + esc(prev.n) + '</a>' +
+    '<a class="btn" href="#' + next.id + '">' + esc(next.n) + ' →</a></nav>';
+  document.getElementById("mark").addEventListener("click", () => {
+    let a = getDone();
+    a = a.includes(e.id) ? a.filter(x => x !== e.id) : a.concat(e.id);
+    setDone(a); detail(i);
+  });
+}
+function dayView(d){
+  const e = entryFor(adv, d);
+  viewDay = null;
+  document.title = "December " + d + ": " + e.n + " · Names of Christ";
+  app.innerHTML = '<a class="back" href="#advent">← Advent calendar</a><div id="dayview" hidden></div>' + study(e, "December " + d) +
+    '<a class="btn solid" href="#advent">Back to the calendar</a>';
+}
+function joinView(y, s, k){
+  const want = cleanAdvent({ y, s, k, o: [] });
+  if (!want) { location.replace("#advent"); return; }
+  if (adv && adv.y === want.y && adv.s === want.s && adv.k === want.k) { location.replace("#advent"); return; }
+  if (!adv) { setAdv(want); location.replace("#advent"); return; }
+  viewDay = null;
+  document.title = "Shared calendar · Names of Christ";
+  app.innerHTML =
+    '<header class="mast">' + STAR + '<h1>Names of Christ</h1></header>' +
+    '<section class="panel confirm"><h2>Switch to the shared calendar?</h2>' +
+    '<p>Someone shared an Advent calendar with you. This device already has a different one. Switching gives you the same names on the same days as theirs, and closes the doors you have opened here.</p>' +
+    '<div class="row stack"><button class="btn solid" type="button" id="usejoin">Use the shared calendar</button>' +
+    '<a class="btn" href="#advent">Keep mine</a></div></section>';
+  document.getElementById("usejoin").addEventListener("click", () => { setAdv(want); location.replace("#advent"); });
+}
+function route(keepScroll){
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  const top = () => { if (keepScroll !== true) window.scrollTo(0, 0); };
+  const i = D.findIndex(e => e.id === h);
+  if (i >= 0) { detail(i); top(); return; }
+  if (h === "names") { home(); return; }
+  let m = /^day-(\d{1,2})$/.exec(h);
+  if (m && adv) {
+    const d = Number(m[1]);
+    if (openDay(d)) { dayView(d); top(); return; }
+    calendar(d >= adv.s && d <= 25 ? "That door opens on December " + d + "." : ""); top(); return;
+  }
+  m = /^join-(\d{4})-(\d{1,2})-([a-z0-9]{4,8})$/.exec(h);
+  if (m) { joinView(Number(m[1]), Number(m[2]), m[3]); top(); return; }
+  if (adv) calendar(); else welcome();
+  top();
+}
+window.addEventListener("hashchange", () => route());
+// A new door unlocks at midnight: redraw the calendar if the day has changed while the page sat open.
+function tick(){ if (adv && viewDay !== null && document.getElementById("doors") && dayNow(adv) !== viewDay) route(true); }
+setInterval(tick, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+window.addEventListener("pageshow", tick);
+window.addEventListener("resize", fitDoors);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDoors);
+route();
+if (SELFHOST) {
+  if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); }
+  if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+} else startSync();
+</script>
+</body>
+</html>
